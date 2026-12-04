@@ -14,27 +14,16 @@
   --oracle-mono: #{inspect($oracle-mono)};
 }
 
-.oracle-path {
-  color: var(--oracle-dim);
-  font-family: var(--oracle-mono);
-  margin: 0 0 .8rem;
-}
-
-.oracle-path a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-.oracle-path a:first-child { color: var(--oracle-text); font-weight: 700; }
-.oracle-path a:is(:hover, :focus-visible) { color: white; }
-.oracle-path a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-
 .oracle-directory {
   color-scheme: dark;
   box-sizing: border-box;
   margin: 0;
-  padding: clamp(15px, 3.25vw, 43px);
   background: var(--oracle-screen);
   color: var(--oracle-text);
   font: 1rem/1.5 var(--oracle-mono);
 }
 
+.oracle-directory > main { padding: 0 var(--oracle-header-gutter) var(--oracle-header-gutter); }
 .oracle-directory *, .oracle-directory *::before, .oracle-directory *::after { box-sizing: inherit; }
 .oracle-directory [hidden] { display: none !important; }
 .oracle-directory ::selection { color: var(--oracle-screen); background: var(--oracle-text); }

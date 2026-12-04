@@ -14,11 +14,11 @@
   note: 네이버 블로그 백업
   url: https://129.203.180.63/naver-blog-zip/
   type: DIR
-- name: SOXX.HTM
+- name: SOXX.HTML
   note: SOXX 알고리즘
-  url: https://129.203.180.63/alphastock/
+  url: https://soxx.129-203-180-63.sslip.io/
   type: LINK
-- name: COPILOT.HTM
+- name: COPILOT.HTML
   note: Copilot 설정 가이드
   url: https://129.203.180.63/copilot-oracle-guide
   type: FILE

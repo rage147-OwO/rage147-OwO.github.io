@@ -1,0 +1,33 @@
+:root {
+  --oracle-header-gutter: clamp(15px, 3.25vw, 43px);
+  --oracle-header-font: "Cascadia Mono", "D2Coding", Consolas, "Malgun Gothic", monospace;
+}
+
+.oracle-site-header {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--oracle-header-gutter) var(--oracle-header-gutter) 0;
+}
+
+.oracle-site-header > .oracle-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6em;
+  margin: 0 0 .8rem;
+  color: #b2b8bf;
+  font: 400 1rem/1.5 var(--oracle-header-font);
+  letter-spacing: normal;
+}
+
+.oracle-site-header > .oracle-path > a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.oracle-site-header > .oracle-path > a:first-child { color: #e5e7e9; font-weight: 700; }
+.oracle-site-header > .oracle-path > a:is(:hover, :focus-visible) { color: white; }
+.oracle-site-header > .oracle-path > a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media print { .oracle-site-header { display: none; } }
