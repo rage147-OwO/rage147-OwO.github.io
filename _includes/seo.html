@@ -115,11 +115,18 @@
 <link rel="canonical" href="{{ canonical_url | escape_once }}">
 <link rel="describedby" href="{{ '/llms.txt' | relative_url }}">
 
-{% if paginator.previous_page %}
+{% if paginator.previous_page == 1 %}
+  <link rel="prev" href="{{ '/blog/' | absolute_url }}">
+{% elsif paginator.previous_page %}
   <link rel="prev" href="{{ paginator.previous_page_path | absolute_url }}">
 {% endif %}
 {% if paginator.next_page %}
   <link rel="next" href="{{ paginator.next_page_path | absolute_url }}">
+{% elsif page.blog_index %}
+  {% assign blog_posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
+  {% if blog_posts.size > site.paginate %}
+    <link rel="next" href="{{ site.paginate_path | replace: ':num', 2 | absolute_url }}">
+  {% endif %}
 {% endif %}
 
 {% if page.profile_page %}

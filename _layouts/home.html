@@ -13,15 +13,26 @@ layout: archive
 
 {% if paginator %}
   {% assign posts = paginator.posts %}
+  {% assign entry_limit = paginator.per_page %}
+{% elsif page.blog_index %}
+  {% assign posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
+  {% assign entry_limit = site.paginate %}
 {% else %}
   {% assign posts = site.posts %}
+  {% assign entry_limit = posts.size %}
 {% endif %}
 
 {% assign entries_layout = page.entries_layout | default: 'list' %}
 <div class="entries-{{ entries_layout }}">
-  {% for post in posts %}
+  {% for post in posts limit: entry_limit %}
     {% include archive-single.html type=entries_layout %}
   {% endfor %}
 </div>
 
-{% include paginator.html %}
+{% if page.blog_index %}
+  {% assign entries_per_page = site.paginate | times: 1.0 %}
+  {% assign total_pages = posts.size | divided_by: entries_per_page | ceil %}
+  {% include paginator.html current=1 total=total_pages %}
+{% elsif paginator %}
+  {% include paginator.html current=paginator.page total=paginator.total_pages %}
+{% endif %}

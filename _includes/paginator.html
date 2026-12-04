@@ -1,69 +1,36 @@
-{% if paginator.total_pages > 1 %}
-<nav class="pagination">
-  {% assign first_page_path = paginator.first_page_path | default: site.paginate_path | replace: 'page:num', '' | replace: '//', '/' | relative_url %}
-  <ul>
-    {% comment %} Link for previous page {% endcomment %}
-    {% if paginator.previous_page %}
-      {% if paginator.previous_page == 1 %}
-        <li><a href="{{ first_page_path }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a></li>
-      {% else %}
-        <li><a href="{{ site.paginate_path | replace: ':num', paginator.previous_page | replace: '//', '/' | relative_url }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a></li>
+{% assign current = include.current %}
+{% assign total = include.total %}
+{% if total > 1 %}
+  {% assign first_path = '/blog/' | relative_url %}
+  {% assign previous_label = site.data.ui-text[site.locale].pagination_previous | default: 'Previous' %}
+  {% assign next_label = site.data.ui-text[site.locale].pagination_next | default: 'Next' %}
+  {% assign first_middle = current | minus: 2 | at_least: 2 %}
+  {% assign middle_end = total | minus: 1 %}
+  {% assign last_middle = current | plus: 2 | at_most: middle_end %}
+  <nav class="pagination" aria-label="블로그 페이지">
+    <ul>
+      {% if current > 1 %}
+        {% assign previous = current | minus: 1 %}
+        {% assign previous_path = site.paginate_path | replace: ':num', previous | relative_url %}
+        {% if previous == 1 %}{% assign previous_path = first_path %}{% endif %}
+        <li><a href="{{ previous_path }}">{{ previous_label }}</a></li>
       {% endif %}
-    {% else %}
-    <li><a href="#" class="disabled"><span aria-hidden="true">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</span></a></li>
-    {% endif %}
 
-    {% comment %} First page {% endcomment %}
-    {% if paginator.page == 1 %}
-      <li><a href="#" class="disabled current">1</a></li>
-    {% else %}
-      <li><a href="{{ first_page_path }}">1</a></li>
-    {% endif %}
+      <li><a href="{{ first_path }}"{% if current == 1 %} class="current" aria-current="page"{% endif %}>1</a></li>
+      {% if first_middle > 2 %}<li aria-hidden="true">&hellip;</li>{% endif %}
 
-    {% assign page_start = 2 %}
-    {% if paginator.page > 4 %}
-      {% assign page_start = paginator.page | minus: 2 %}
-      {% comment %} Ellipsis for truncated links {% endcomment %}
-      <li><a href="#" class="disabled">&hellip;</a></li>
-    {% endif %}
+      {% for number in (first_middle..last_middle) %}
+        <li><a href="{{ site.paginate_path | replace: ':num', number | relative_url }}"{% if number == current %} class="current" aria-current="page"{% endif %}>{{ number }}</a></li>
+      {% endfor %}
 
-    {% assign page_end = paginator.total_pages | minus: 1 %}
-    {% assign pages_to_end = paginator.total_pages | minus: paginator.page %}
-    {% if pages_to_end > 4 %}
-      {% assign page_end = paginator.page | plus: 2 %}
-    {% endif %}
+      {% assign next_after_middle = last_middle | plus: 1 %}
+      {% if next_after_middle < total %}<li aria-hidden="true">&hellip;</li>{% endif %}
+      <li><a href="{{ site.paginate_path | replace: ':num', total | relative_url }}"{% if current == total %} class="current" aria-current="page"{% endif %}>{{ total }}</a></li>
 
-    {% for index in (page_start..page_end) %}
-      {% if index == paginator.page %}
-        <li><a href="{{ site.paginate_path | replace: ':num', index | replace: '//', '/' | relative_url }}" class="disabled current">{{ index }}</a></li>
-      {% else %}
-        {% comment %} Distance from current page and this link {% endcomment %}
-        {% assign dist = paginator.page | minus: index %}
-        {% if dist < 0 %}
-          {% comment %} Distance must be a positive value {% endcomment %}
-          {% assign dist = 0 | minus: dist %}
-        {% endif %}
-        <li><a href="{{ site.paginate_path | replace: ':num', index | relative_url }}">{{ index }}</a></li>
+      {% if current < total %}
+        {% assign next = current | plus: 1 %}
+        <li><a href="{{ site.paginate_path | replace: ':num', next | relative_url }}">{{ next_label }}</a></li>
       {% endif %}
-    {% endfor %}
-
-    {% comment %} Ellipsis for truncated links {% endcomment %}
-    {% if pages_to_end > 3 %}
-      <li><a href="#" class="disabled">&hellip;</a></li>
-    {% endif %}
-
-    {% if paginator.page == paginator.total_pages %}
-      <li><a href="#" class="disabled current">{{ paginator.page }}</a></li>
-    {% else %}
-      <li><a href="{{ site.paginate_path | replace: ':num', paginator.total_pages | replace: '//', '/' | relative_url }}">{{ paginator.total_pages }}</a></li>
-    {% endif %}
-
-    {% comment %} Link next page {% endcomment %}
-    {% if paginator.next_page %}
-      <li><a href="{{ site.paginate_path | replace: ':num', paginator.next_page | replace: '//', '/' | relative_url }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a></li>
-    {% else %}
-      <li><a href="#" class="disabled"><span aria-hidden="true">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</span></a></li>
-    {% endif %}
-  </ul>
-</nav>
+    </ul>
+  </nav>
 {% endif %}

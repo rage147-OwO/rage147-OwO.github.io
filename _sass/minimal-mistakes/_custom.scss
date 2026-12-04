@@ -47,28 +47,13 @@
 }
 
 ::selection {
-  background: mix($primary-color, $background-color, 45%);
-  color: #001008;
+  background: $text-color;
+  color: $background-color;
 }
 
 body {
   letter-spacing: 0.2px;
   position: relative;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba($primary-color, 0.025) 0px,
-    rgba($primary-color, 0.025) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  z-index: 500;
 }
 
 a { transition: color 0.15s ease; }
@@ -86,9 +71,9 @@ a { transition: color 0.15s ease; }
 }
 
 .site-title {
-  font-weight: 600;
-  letter-spacing: 3px;
-  text-shadow: 0 0 6px rgba($primary-color, 0.35);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .site-subtitle {
@@ -112,15 +97,14 @@ a { transition: color 0.15s ease; }
 
   &:hover {
     background-color: $primary-color;
-    color: #001008;
-    box-shadow: 0 0 10px rgba($primary-color, 0.4);
+    color: $background-color;
   }
 }
 
 /* ------------------------------ section labels ------------------------------ */
 
 .archive__subtitle {
-  color: #a9ffcc;
+  color: $text-color;
   font-size: 0.95em;
   letter-spacing: 3px;
   font-weight: 600;
@@ -137,11 +121,11 @@ a { transition: color 0.15s ease; }
 /* ------------------------------ archive: log rows ------------------------------ */
 
 .archive__item {
-  border-bottom: 1px solid #101f16;
+  border-bottom: 1px solid $oracle-row-rule;
   padding: 0.7em 0.4em;
   transition: background-color 0.15s ease;
 
-  &:hover { background-color: #06170d; }
+  &:hover { background-color: $oracle-panel; }
 }
 
 .archive__item-teaser {
@@ -154,8 +138,8 @@ a { transition: color 0.15s ease; }
   font-size: 1em;
 
   a {
-    color: #cdfff0;
-    &:hover { color: $primary-color; text-shadow: 0 0 6px rgba($primary-color, .5); }
+    color: $text-color;
+    &:hover { color: $link-color-hover; }
   }
 }
 
@@ -180,7 +164,7 @@ a { transition: color 0.15s ease; }
   font-size: 0.7em;
   letter-spacing: 1px;
 
-  &:hover { background: $primary-color; color: #001008; }
+  &:hover { background: $primary-color; color: $background-color; }
 }
 
 /* ---------------------------- sidebar / author ------------------------------ */
@@ -243,7 +227,7 @@ a { transition: color 0.15s ease; }
 .pagination li .current {
   background-color: $primary-color;
   border-color: $primary-color;
-  color: #001008;
+  color: $background-color;
 }
 
 /* -------------------------------- code blocks --------------------------------- */
@@ -283,16 +267,14 @@ a { transition: color 0.15s ease; }
 
   .u147-wordmark {
     margin: 12px 0 6px;
-    color: #7bffb0;
+    color: $text-color;
     font-size: 2em;
     letter-spacing: 0.12em;
-    text-shadow: 0 0 6px rgba($primary-color, 0.45);
   }
 
   pre.u147-ascii-logo {
     display: none;
-    color: #7bffb0;
-    text-shadow: 0 0 6px rgba($primary-color, 0.45), 0 0 16px rgba($primary-color, 0.15);
+    color: $text-color;
     font-size: 6.5px;
     line-height: 1.15;
     margin: 12px auto 6px;
@@ -327,63 +309,7 @@ a { transition: color 0.15s ease; }
   margin: 40px 0 14px;
 
   .tag { font-size: 0.7em; color: $muted-text-color; letter-spacing: 1px; }
-  h2 { font-size: 0.95em; letter-spacing: 3px; margin: 0; color: #a9ffcc; font-weight: 600; }
-}
-
-.u147-services {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-
-  @media (max-width: 720px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.u147-service-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 16px;
-  border: 1px solid $border-color;
-  color: $text-color;
-  overflow-wrap: break-word;
-}
-
-a.u147-service-card {
-  &,
-  &:visited {
-    color: $text-color;
-    text-decoration: none;
-  }
-
-  &:hover,
-  &:focus-visible {
-    border-color: $primary-color;
-    background: rgba($primary-color, 0.08);
-  }
-
-  &:focus-visible {
-    outline: 2px solid $primary-color;
-    outline-offset: 3px;
-  }
-
-  .u147-service-title {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}
-
-.u147-service-title {
-  color: #a9ffcc;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.u147-service-description {
-  font-size: 1rem;
-  line-height: 1.5;
+  h2 { font-size: 0.95em; letter-spacing: 3px; margin: 0; color: $text-color; font-weight: 600; }
 }
 
 .u147-telemetry {
@@ -408,8 +334,8 @@ a.u147-service-card {
 .u147-barchart {
   display: flex; align-items: flex-end; gap: 6px; height: 90px; margin-bottom: 6px;
 
-  .bar { flex: 1; display: flex; align-items: flex-end; height: 100%; background: #123c26; }
-  .bar b { display: block; width: 100%; background: $primary-color; box-shadow: 0 0 6px rgba($primary-color, .35); }
+  .bar { flex: 1; display: flex; align-items: flex-end; height: 100%; background: $oracle-raised; }
+  .bar b { display: block; width: 100%; background: $primary-color; }
 }
 .u147-barchart-labels {
   display: flex; gap: 6px; font-size: 0.6em; color: $muted-text-color;
@@ -421,14 +347,14 @@ a.u147-service-card {
 
   .stub-row {
     display: flex; justify-content: space-between; padding: 4px 0;
-    border-bottom: 1px dashed #101f16;
+    border-bottom: 1px dashed $oracle-row-rule;
     &:last-child { border-bottom: none; }
   }
-  .stub-val { color: #1f4a30; }
+  .stub-val { color: $text-color; }
 }
 .u147-stub-tag {
-  display: inline-block; font-size: 0.6em; letter-spacing: 1px; color: #5c3a1f;
-  border: 1px solid #4a2c14; padding: 1px 6px; margin-top: 10px;
+  display: inline-block; font-size: 0.6em; letter-spacing: 1px; color: $muted-text-color;
+  border: 1px solid $border-color; padding: 1px 6px; margin-top: 10px;
 }
 
 .u147-heat-grid {
@@ -439,11 +365,11 @@ a.u147-service-card {
   gap: 3px;
   margin-bottom: 8px;
 
-  i { display: block; padding-top: 100%; background: #0e2417; }
-  i.l1 { background: #123c26; }
-  i.l2 { background: #1c6b3f; }
-  i.l3 { background: #2f9a56; }
-  i.l4 { background: $primary-color; box-shadow: 0 0 3px rgba($primary-color, .5); }
+  i { display: block; padding-top: 100%; background: $oracle-panel; }
+  i.l1 { background: $oracle-row-rule; }
+  i.l2 { background: $oracle-rule; }
+  i.l3 { background: $oracle-dim; }
+  i.l4 { background: $primary-color; }
 }
 
 .u147-hour-bars {
@@ -455,7 +381,7 @@ a.u147-service-card {
   display: flex; gap: 6px; margin-top: 8px;
   span {
     flex: 1; text-align: center; font-size: 0.65em; padding: 4px 0;
-    border: 1px solid $border-color; color: #1f4a30;
+    border: 1px solid $border-color; color: $muted-text-color;
   }
   span.win { color: $primary-color; border-color: mix($primary-color, $border-color, 40%); }
   span.loss { color: #ff6b6b; border-color: mix(#ff6b6b, $border-color, 40%); }

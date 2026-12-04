@@ -1,0 +1,96 @@
+---
+---
+
+@import "oracle-palette";
+
+:root {
+  --oracle-screen: #{$oracle-screen};
+  --oracle-panel: #{$oracle-panel};
+  --oracle-panel-raised: #{$oracle-raised};
+  --oracle-text: #{$oracle-text};
+  --oracle-dim: #{$oracle-dim};
+  --oracle-rule: #{$oracle-rule};
+  --oracle-row-rule: #{$oracle-row-rule};
+  --oracle-mono: #{inspect($oracle-mono)};
+}
+
+.oracle-path {
+  color: var(--oracle-dim);
+  font-family: var(--oracle-mono);
+  margin: 0 0 .8rem;
+}
+
+.oracle-path a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.oracle-path a:first-child { color: var(--oracle-text); font-weight: 700; }
+.oracle-path a:is(:hover, :focus-visible) { color: white; }
+.oracle-path a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.oracle-directory {
+  color-scheme: dark;
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(15px, 3.25vw, 43px);
+  background: var(--oracle-screen);
+  color: var(--oracle-text);
+  font: 1rem/1.5 var(--oracle-mono);
+}
+
+.oracle-directory *, .oracle-directory *::before, .oracle-directory *::after { box-sizing: inherit; }
+.oracle-directory [hidden] { display: none !important; }
+.oracle-directory ::selection { color: var(--oracle-screen); background: var(--oracle-text); }
+.oracle-directory h1 { font-size: clamp(1.2rem, 3vw, 1.55rem); line-height: 1.35; margin: 0 0 1.15rem; }
+
+.oracle-columns, .oracle-row {
+  display: grid;
+  grid-template-columns: minmax(24ch, 1fr) minmax(20ch, 1.35fr) 8ch;
+  grid-template-areas: "name note type";
+  column-gap: clamp(10px, 1.5vw, 22px);
+  align-items: baseline;
+  padding-inline: 3px;
+}
+
+.oracle-columns { padding-bottom: 8px; border-bottom: 1px dashed var(--oracle-rule); color: var(--oracle-dim); }
+.oracle-columns > span { font-size: .875rem; font-weight: 650; }
+.oracle-listing { padding-bottom: 7px; border-bottom: 1px dashed var(--oracle-rule); }
+.oracle-row { min-height: 43px; padding-block: 9px; color: inherit; text-decoration: none; }
+.oracle-row:first-child { margin-top: 4px; }
+.oracle-name { grid-area: name; min-width: 0; overflow-wrap: anywhere; }
+.oracle-row .oracle-name { font-weight: 700; text-decoration: underline; text-underline-offset: .19em; }
+.oracle-note { grid-area: note; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.oracle-type { grid-area: type; color: var(--oracle-dim); white-space: nowrap; }
+.oracle-row:is(:hover, :focus-visible) { background: var(--oracle-text); color: var(--oracle-screen); outline: none; }
+.oracle-row:is(:hover, :focus-visible) .oracle-type { color: inherit; }
+
+button.oracle-row {
+  width: 100%;
+  font: inherit;
+  text-align: start;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.oracle-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  .oracle-columns { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name"; }
+  .oracle-columns :is(.oracle-note, .oracle-type), .oracle-row .oracle-type { display: none; }
+  .oracle-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "note";
+    row-gap: 2px;
+    padding-block: 11px;
+  }
+  .oracle-row + .oracle-row { border-top: 1px solid var(--oracle-row-rule); }
+}

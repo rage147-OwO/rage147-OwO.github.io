@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="rage147의 블로그와 오라클 서비스 바로가기">
+  <title>서비스 바로가기 | rage147</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/oracle-theme.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/oracle-services.js' | relative_url }}"></script>
+</head>
+<body class="oracle-directory">
+  <main>
+    <header>
+      <nav class="oracle-path" aria-label="현재 경로"><a href="{{ '/' | relative_url }}" aria-label="서비스 바로가기">C:\ORACLE&gt;</a> <a href="#services">DIR</a></nav>
+      <h1>서비스 바로가기</h1>
+    </header>
+    <div class="oracle-columns" aria-hidden="true">
+      <span class="oracle-name">NAME</span>
+      <span class="oracle-note">NOTE</span>
+      <span class="oracle-type">TYPE</span>
+    </div>
+    <nav id="services" class="oracle-listing" aria-label="서비스">
+      {% for service in site.data.oracle_services %}
+        {% if service.path %}
+          {% assign target = service.path | relative_url %}
+        {% else %}
+          {% assign target = service.url %}
+        {% endif %}
+        <a class="oracle-row" href="{{ target | escape }}">
+          <span class="oracle-name">{{ service.name | escape }}</span>
+          <span class="oracle-note">{{ service.note | escape }}</span>
+          <span class="oracle-type" aria-hidden="true">&lt;{{ service.type }}&gt;</span>
+        </a>
+      {% endfor %}
+      <button type="button" class="oracle-row" id="copy-api" data-address="https://129.203.180.63/v1" aria-label="CLIProxyAPI 주소 복사" hidden>
+        <span class="oracle-name">API.URL</span>
+        <span class="oracle-note" id="copy-note">CLIProxyAPI 주소 복사</span>
+        <span class="oracle-type" aria-hidden="true">&lt;LINK&gt;</span>
+      </button>
+    </nav>
+    <span class="oracle-sr-only" id="copy-feedback" role="status"></span>
+  </main>
+</body>
+</html>

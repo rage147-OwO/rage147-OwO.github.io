@@ -20,6 +20,8 @@ foo:
 
 # main links
 main:
+  - title: "서비스 바로가기"
+    url: /
   - title: "작성자 소개"
     url: /about/
 

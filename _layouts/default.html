@@ -1,6 +1,9 @@
 ---
 ---
 
+{%- if page.service_directory and page.url == '/' -%}
+  {%- include oracle-service-directory.html -%}
+{%- else -%}
 <!doctype html>
 <!--
   Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
@@ -40,3 +43,4 @@
 
   </body>
 </html>
+{%- endif -%}

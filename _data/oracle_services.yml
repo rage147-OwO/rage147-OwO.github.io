@@ -1,0 +1,24 @@
+- name: 블로그
+  note: 개발 글과 일상 기록
+  path: /blog/
+  type: DIR
+- name: 영화 재개봉 알리미
+  note: 재개봉 영화와 상영 일정
+  path: /MovieReRelease/
+  type: DIR
+- name: EOSALAD
+  note: 중식 샐러드 예약
+  url: https://129.203.180.63/eosalad/
+  type: DIR
+- name: BLOGZIP
+  note: 네이버 블로그 백업
+  url: https://129.203.180.63/naver-blog-zip/
+  type: DIR
+- name: SOXX.HTM
+  note: SOXX 알고리즘
+  url: https://129.203.180.63/alphastock/
+  type: LINK
+- name: COPILOT.HTM
+  note: Copilot 설정 가이드
+  url: https://129.203.180.63/copilot-oracle-guide
+  type: FILE

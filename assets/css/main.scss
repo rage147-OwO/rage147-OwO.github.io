@@ -4,28 +4,29 @@
 
 @charset "utf-8";
 
-/* UNIT-147 uplink terminal palette — overrides skin defaults below (must precede the skin import) */
-$sans-serif: "Consolas", "D2Coding", "Courier New", ui-monospace, monospace !default;
+@import "oracle-palette";
+
+$sans-serif: $oracle-mono !default;
 $sans-serif-narrow: $sans-serif !default;
 $global-font-family: $sans-serif !default;
 $header-font-family: $sans-serif !default;
-$monospace: "Consolas", "D2Coding", "Courier New", monospace !default;
+$monospace: $oracle-mono !default;
 
-$background-color: #000000 !default;
-$text-color: #8fd9b2 !default;
-$muted-text-color: #3a7a54 !default;
-$primary-color: #4dff88 !default;
-$border-color: #235c3b !default;
-$code-background-color: #06170d !default;
-$code-background-color-dark: #0a2015 !default;
-$form-background-color: #06170d !default;
-$footer-background-color: #000000 !default;
+$background-color: $oracle-screen !default;
+$text-color: $oracle-text !default;
+$muted-text-color: $oracle-dim !default;
+$primary-color: $oracle-text !default;
+$border-color: $oracle-rule !default;
+$code-background-color: $oracle-panel !default;
+$code-background-color-dark: $oracle-raised !default;
+$form-background-color: $oracle-panel !default;
+$footer-background-color: $oracle-screen !default;
 $link-color: $primary-color !default;
-$link-color-hover: #a9ffcc !default;
-$link-color-visited: #2f8a56 !default;
-$masthead-link-color: #7bffb0 !default;
-$masthead-link-color-hover: $primary-color !default;
-$navicon-link-color-hover: #06170d !default;
+$link-color-hover: #fff !default;
+$link-color-visited: $oracle-dim !default;
+$masthead-link-color: $oracle-text !default;
+$masthead-link-color-hover: #fff !default;
+$navicon-link-color-hover: #fff !default;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
