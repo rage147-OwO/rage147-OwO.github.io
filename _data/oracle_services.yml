@@ -16,7 +16,7 @@
   type: DIR
 - name: SOXX.HTML
   note: SOXX 알고리즘
-  url: https://soxx.129-203-180-63.sslip.io/
+  url: https://129.203.180.63/alphastock/
   type: LINK
 - name: COPILOT.HTML
   note: Copilot 설정 가이드
