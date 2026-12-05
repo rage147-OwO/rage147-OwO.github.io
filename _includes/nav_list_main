@@ -89,6 +89,14 @@
 
 <ul>
 {% for category in site.categories %}
+{% if category[0] == "CodexJayuljageob" %}
+<li><a href="/categories/CodexJayuljageob" class="">Codex 자율작업 ({{category[1].size}})</a></li>
+{% endif %}
+{% endfor %}
+</ul>
+
+<ul>
+{% for category in site.categories %}
 {% if category[0] == "Gaeinpeurojegteu" %}
 <li><a href="/categories/Gaeinpeurojegteu" class="">Gaeinpeurojegteu ({{category[1].size}})</a></li>
 {% endif %}

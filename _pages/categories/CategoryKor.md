@@ -7,6 +7,7 @@ AI
 Aenimeisyeon
 C
 C++
+Codex 자율작업
 Gaeinpeurojegteu
 Geim
 Jajeongeo
