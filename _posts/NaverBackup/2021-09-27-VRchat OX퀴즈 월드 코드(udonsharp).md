@@ -632,7 +632,7 @@ if (time_temp < 5)//4초 이내
 
 udonsharp.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/74e168dbc095904c618fe0d6ea09740da9fd07e878/EFsQbLdDxrjO9d1YLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm7f-_CIAOzUpz0UqPblTs0i0M775lJNVDv4Y71wP5IQ/udonsharp.cs)
+[파일 다운로드](https://download.blog.naver.com/open/74e168dbc095904c618fe0d7eb0d700fa7fd03e472/EFsQbLdDxrjO9d1YLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm7f-_CIAOzUpz0UqPblTs0i0M775lJNVDv4Y71wP5IQ/udonsharp.cs)
 
 메인입니다!
 
@@ -640,7 +640,7 @@ udonsharp.cs
 
 teleport.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/74e168dbc095904c618fe0d6ea09740da9fd07e878/EFsQbLdDxrjO9tJQLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm7va2CoEOjSx50iK0blTspTzHUstLPhuGXGqax7EwYg/teleport.cs)
+[파일 다운로드](https://download.blog.naver.com/open/74e168dbc095904c618fe0d7eb0d700fa7fd03e472/EFsQbLdDxrjO9tJQLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm7va2CoEOjSx50iK0blTspTzHUstLPhuGXGqax7EwYg/teleport.cs)
 
 텔레포트입니다!
 
@@ -648,7 +648,7 @@ teleport.cs
 
 reset.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/79ec65d5c49b9d416c82eddbe7047900a4f00ae579/EFsQbLdDxrjO9Ns2E-QRigSVEg-Y4Oh1JAZRcDAPkAQrG428Wn0i7fq2D-9n0C9_3Q2dUkR0YexoTz9vDBsW3vxf-rlN/reset.cs)
+[파일 다운로드](https://download.blog.naver.com/open/79ec65d5c49b9d416c82eddae6007d02aaf00ee987/EFsQbLdDxrjO9Ns2E-QRigSVEg-Y4Oh1JAZRcDAPkAQrG428Wn0i7fq2D-9n0C9_3Q2dUkR0YexoTz9vDBsW3vxf-rlN/reset.cs)
 
 리셋 큐브입니다!
 
@@ -656,7 +656,7 @@ reset.cs
 
 checkpeople.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/28bd348790c5cc103dd3bc8ab6552851f5a15bb450/EFsQbLdDxrjO9d5dLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm6fm8CIEO4ilF3UKtblTsaxzTyEtgTof1Ir7FkwnDjQ/checkpeople.cs)
+[파일 다운로드](https://download.blog.naver.com/open/28bd348790c5cc103dd3bc8bb7512c53fba15fb862/EFsQbLdDxrjO9d5dLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm6fm8CIEO4ilF3UKtblTsaxzTyEtgTof1Ir7FkwnDjQ/checkpeople.cs)
 
 플레이어 수를 세는 코드입니다!(콜라이더)
 
@@ -666,7 +666,7 @@ checkpeople.cs
 
 music.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/0e9b12a1bbefea361bf59aac90730e77d3877d926d/EFsQbLdDxrjO9dhYLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUn6_y2CoAO_W8n7E-JblTs1hca2Wu6zY3jKZhkYQ5SCQ/music.cs)
+[파일 다운로드](https://download.blog.naver.com/open/0e9b12a1bbefea361bf59aad91770a75dd87799e7f/EFsQbLdDxrjO9dhYLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUn6_y2CoAO_W8n7E-JblTs1hca2Wu6zY3jKZhkYQ5SCQ/music.cs)
 
 음악을 키고 끄는 기능입니다
 
@@ -674,7 +674,7 @@ music.cs
 
 soundeffect.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/6ffa73c3d38d8b577a94fbcdf1126f16b2e61cf3e6/EFsQbLdDxrjO9dxbLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm5Pe8CIQO-l9_0D2yblTshLr3US_Zg3ENqtYu5BNgkw/soundeffect.cs)
+[파일 다운로드](https://download.blog.naver.com/open/6ffa73c3d38d8b577a94fbccf0166b14bce618fff4/EFsQbLdDxrjO9dxbLuoSggWaFwbSq-BqZAdRcjho_gMuGoi5UHUm5Pe8CIQO-l9_0D2yblTshLr3US_Zg3ENqtYu5BNgkw/soundeffect.cs)
 
 배경 음악입니다
 
@@ -682,6 +682,6 @@ soundeffect.cs
 
 mirror.cs
 
-[파일 다운로드](https://download.blog.naver.com/open/26b33a899fc7c21e33ddb284b85b265ffbaf55ba79/EFsQbLdDxrjO9d82E-QRigSVEg-Y4Oh1JAZRcDAPkAQrG428Wn0h7vm7D-9h1FNczUOdUkTQBXBNCP5ekCX9yNwkGoT7/mirror.cs)
+[파일 다운로드](https://download.blog.naver.com/open/26b33a899fc7c21e33ddb285b95f225df5af51b66b/EFsQbLdDxrjO9d82E-QRigSVEg-Y4Oh1JAZRcDAPkAQrG428Wn0h7vm7D-9h1FNczUOdUkTQBXBNCP5ekCX9yNwkGoT7/mirror.cs)
 
 거울입니다
