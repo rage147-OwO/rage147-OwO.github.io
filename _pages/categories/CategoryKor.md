@@ -2,12 +2,10 @@
 2019JajeongeoGugtojongju
 2023 오토바이 여행
 2024 일본 자전거 여행
-2026
 AI
 Aenimeisyeon
 C
 C++
-Codex 자율작업
 Gaeinpeurojegteu
 Geim
 Jajeongeo
@@ -31,5 +29,6 @@ VRchat
 영화
 요리
 음악
+일기
 자전거
 컴공

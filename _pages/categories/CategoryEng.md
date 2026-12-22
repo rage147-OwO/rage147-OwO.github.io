@@ -1,12 +1,10 @@
 2019JajeongeoGugtojongju
 2023OtobaiYeohaeng
 2024IlbonJajeongeoYeohaeng
-2026
 AI
 Aenimeisyeon
 Baikeu
 C
-CodexJayuljageob
 Dareunpeurojegteugugyeong
 Deurama
 Eumag
@@ -14,6 +12,7 @@ Gaeinpeurojegteu
 Gamseongmasjib
 Geim
 Geumyung
+Ilgi
 Jajeongeo
 Keomgong
 Memo
