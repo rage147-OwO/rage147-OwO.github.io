@@ -2,6 +2,7 @@
 2019JajeongeoGugtojongju
 2023 오토바이 여행
 2024 일본 자전거 여행
+2027
 AI
 Aenimeisyeon
 C
